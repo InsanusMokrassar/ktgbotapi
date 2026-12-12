@@ -7,6 +7,7 @@ import dev.inmo.tgbotapi.extensions.api.bot.setMySettings
 import dev.inmo.tgbotapi.extensions.api.verifications.verifyUser
 import dev.inmo.tgbotapi.types.CallbackQueryMode
 import dev.inmo.tgbotapi.types.Username
+import dev.inmo.tgbotapi.types.message.HTML
 import dev.inmo.tgbotapi.types.message.textsources.linkTextSource
 import dev.inmo.tgbotapi.types.toChatId
 import kotlinx.coroutines.runBlocking
@@ -43,7 +44,16 @@ class BotSettingsHttpTest {
             try {
                 assertEquals(listOf(Username("@fixture_ai")), bot.getMe().activeUsernames)
                 bot.setMySettings(hasTopicSidebar = false, callbackQueryMode = CallbackQueryMode.Auto)
-                bot.verifyUser(4L.toChatId(), listOf(linkTextSource("Details", "https://example.org")))
+                val userId = 4L.toChatId()
+                val verifyPath = "/botfixture/test/verifyUser"
+                bot.verifyUser(userId)
+                assertEquals(Json.parseToJsonElement("""{"user_id":4}"""), requests.getValue(verifyPath))
+                bot.verifyUser(userId, "<b>Details</b>", customDescriptionParseMode = HTML)
+                assertEquals(
+                    Json.parseToJsonElement("""{"user_id":4,"custom_description":"<b>Details</b>","custom_description_parse_mode":"HTML"}"""),
+                    requests.getValue(verifyPath)
+                )
+                bot.verifyUser(userId, listOf(linkTextSource("Details", "https://example.org")))
             } finally {
                 bot.close()
             }

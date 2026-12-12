@@ -1,10 +1,10 @@
 package dev.inmo.tgbotapi.requests.send
 
 import dev.inmo.tgbotapi.abstracts.TextedOutput
-import dev.inmo.tgbotapi.abstracts.WithCustomizableCaption
 import dev.inmo.tgbotapi.abstracts.types.*
 import dev.inmo.tgbotapi.requests.send.abstracts.SendChatMessageRequest
 import dev.inmo.tgbotapi.requests.send.abstracts.OptionallyMessageThreadRequest
+import dev.inmo.tgbotapi.requests.send.abstracts.WithCustomizableCaptionRequest
 import dev.inmo.tgbotapi.types.*
 import dev.inmo.tgbotapi.types.InlineQueries.InputMessageContent.InputSharedWidgetMessageContent
 import dev.inmo.tgbotapi.types.buttons.KeyboardMarkup
@@ -35,7 +35,8 @@ data class SendSharedWidget private constructor(
     @SerialName(messageEffectIdField) override val effectId: EffectId? = null,
     @SerialName(replyParametersField) override val replyParameters: ReplyParameters? = null,
     @SerialName(replyMarkupField) override val replyMarkup: KeyboardMarkup? = null
-) : SendChatMessageRequest<ChatContentMessage<WidgetContent>>, ChatRequest, TextedOutput, WithCustomizableCaption,
+) : SendChatMessageRequest<ChatContentMessage<WidgetContent>>, ChatRequest, TextedOutput,
+    WithCustomizableCaptionRequest<ChatContentMessage<WidgetContent>>,
     OptionallyMessageThreadRequest, DisableNotification, ProtectContent, AllowPaidBroadcast, OptionallyWithEffectId,
     WithReplyParameters, WithReplyMarkup {
     constructor(

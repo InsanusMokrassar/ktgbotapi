@@ -1,5 +1,6 @@
 package dev.inmo.tgbotapi.types
 
+import dev.inmo.tgbotapi.abstracts.types.ChatRequest
 import dev.inmo.tgbotapi.requests.abstracts.*
 import dev.inmo.tgbotapi.requests.send.*
 import dev.inmo.tgbotapi.requests.send.media.*
@@ -110,6 +111,22 @@ class CallbackEphemeralSendTest {
         )
         assertIs<SendLocation.Static>(request)
         assertEquals(CallbackQueryId("pressed-button"), request.ephemeralMessageParameters?.callbackQueryId)
+        assertNull(request.chatId.threadIdOrDirectMessageThreadIdAsThreadId)
+        assertNull(request.chatId.directMessageThreadIdOrMessageThreadIdAsDirectMessageThreadId)
+    }
+
+    @Test
+    fun liveLocationsExposeAndRequireAChat() {
+        val chatId = 37L.toChatId()
+        val request = SendLiveLocation(chatId, latitude = 1.0, longitude = 2.0, livePeriod = 60)
+        val chatRequest: ChatRequest = request
+        assertEquals(chatId, chatRequest.chatId)
+        val payload = request.json()
+        assertEquals(JsonPrimitive(37L), payload[chatIdField])
+        assertEquals(request, Json.decodeFromJsonElement(SendLocation.Companion, payload))
+        assertFailsWith<IllegalArgumentException> {
+            Json.decodeFromString(SendLocation.Companion, """{"latitude":1.0,"longitude":2.0,"live_period":60}""")
+        }
     }
 
     @Test

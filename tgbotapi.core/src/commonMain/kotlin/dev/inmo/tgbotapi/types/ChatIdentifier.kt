@@ -183,10 +183,12 @@ val ChatIdentifier?.threadId: MessageThreadId?
 val ChatIdentifier?.directMessageThreadId: DirectMessageThreadId?
     get() = (this as? IdChatIdentifier) ?.directMessageThreadId
 
-val ChatIdentifier.directMessageThreadIdOrMessageThreadIdAsDirectMessageThreadId: DirectMessageThreadId?
+/** Returns the direct-message thread, falling back to the converted message thread when available. */
+val ChatIdentifier?.directMessageThreadIdOrMessageThreadIdAsDirectMessageThreadId: DirectMessageThreadId?
     get() = directMessageThreadId ?: (threadId ?.directMessageThreadId())
 
-val ChatIdentifier.threadIdOrDirectMessageThreadIdAsThreadId: MessageThreadId?
+/** Returns the message thread, falling back to the converted direct-message thread when available. */
+val ChatIdentifier?.threadIdOrDirectMessageThreadIdAsThreadId: MessageThreadId?
     get() = threadId ?: (directMessageThreadId ?.messageThreadId())
 
 /** Returns the embedded business connection, or `null` when no business connection is available. */

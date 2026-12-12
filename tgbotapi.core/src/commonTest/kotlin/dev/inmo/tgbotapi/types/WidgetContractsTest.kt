@@ -4,9 +4,11 @@ import dev.inmo.tgbotapi.requests.answers.AnswerWidgetQuery
 import dev.inmo.tgbotapi.requests.edit.widgets.*
 import dev.inmo.tgbotapi.requests.send.SendSharedWidget
 import dev.inmo.tgbotapi.requests.send.SendWidget
+import dev.inmo.tgbotapi.requests.send.abstracts.WithCustomizableCaptionRequest
 import dev.inmo.tgbotapi.types.InlineQueries.InputMessageContent.*
 import dev.inmo.tgbotapi.types.InlineQueries.InputMessageContentSerializer
 import dev.inmo.tgbotapi.types.chat.ChatType
+import dev.inmo.tgbotapi.types.message.abstracts.ChatContentMessage
 import dev.inmo.tgbotapi.types.message.content.WidgetContent
 import dev.inmo.tgbotapi.types.message.textsources.boldTextSource
 import dev.inmo.tgbotapi.types.payments.ton.TonAddress
@@ -57,6 +59,8 @@ class WidgetContractsTest {
         val resend = SendSharedWidget(chatId, shared)
         assertEquals("sendSharedWidget", resend.method())
         assertEquals(sharedId.string, json.encodeToJsonElement(SendSharedWidget.serializer(), resend).jsonObject.getValue("widget_id").jsonPrimitive.content)
+        val captionRequests = listOf<WithCustomizableCaptionRequest<ChatContentMessage<WidgetContent>>>(sent, resend)
+        assertEquals(listOf(true, false), captionRequests.map { it.showCaptionAboveMedia })
     }
 
     @Test

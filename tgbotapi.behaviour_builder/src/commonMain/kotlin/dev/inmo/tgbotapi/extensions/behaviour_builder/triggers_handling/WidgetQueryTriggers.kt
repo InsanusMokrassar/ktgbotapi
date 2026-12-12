@@ -10,6 +10,21 @@ import dev.inmo.tgbotapi.types.update.SharedWidgetQueryUpdate
 import dev.inmo.tgbotapi.types.update.abstracts.Update
 import dev.inmo.tgbotapi.types.widgets.*
 
+/** Handles queries from both widgets and forwarded shared widgets in one scenario registration. */
+fun <BC : BehaviourContext> BC.onAnyWidgetQuery(
+    initialFilter: SimpleFilter<WidgetQuerySource>? = null,
+    subcontextUpdatesFilter: CustomBehaviourContextAndTwoTypesReceiver<BC, Boolean, WidgetQuerySource, Update>? = WidgetQueryFilterByUser,
+    markerFactory: MarkerFactory<in WidgetQuerySource, Any>? = ByUserWidgetQueryMarkerFactory,
+    additionalSubcontextInitialAction: CustomBehaviourContextAndTwoTypesReceiver<BC, Unit, Update, WidgetQuerySource>? = null,
+    scenarioReceiver: CustomBehaviourContextAndTypeReceiver<BC, Unit, WidgetQuerySource>
+) = on(markerFactory, initialFilter, subcontextUpdatesFilter, additionalSubcontextInitialAction, scenarioReceiver) {
+    when (it) {
+        is WidgetQueryUpdate -> listOf(it.data)
+        is SharedWidgetQueryUpdate -> listOf(it.data)
+        else -> null
+    }
+}
+
 /** Handles queries from a widget sent by the bot. */
 fun <BC : BehaviourContext> BC.onWidgetQuery(
     initialFilter: SimpleFilter<WidgetQuery>? = null,

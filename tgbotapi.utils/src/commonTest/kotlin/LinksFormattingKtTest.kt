@@ -13,6 +13,8 @@ class LinksFormattingKtTest {
     fun privateBotLinksUseTheUsernameWithoutAnAtSign() {
         val username = Username("@fixture_bot")
         assertEquals("https://t.me/botinvite/fixture_bot", makeBotInviteLink(username))
+        assertEquals("https://t.me/botinvite/fixture_bot", makeBotInviteLink("fixture_bot"))
+        assertEquals("https://t.me/botinvite/fixture_bot", makeBotInviteLink("@fixture_bot"))
         assertEquals("https://t.me/fixture_bot/27", username.link(MessageThreadId(27)))
     }
 

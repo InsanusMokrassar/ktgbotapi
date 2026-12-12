@@ -8,7 +8,18 @@ import dev.inmo.tgbotapi.types.message.ParseMode
 import dev.inmo.tgbotapi.types.message.RawMessageEntities
 import dev.inmo.tgbotapi.types.message.textsources.TextSourcesList
 
-/** Verifies the target using an optional formatted verification description. */
+/** Verifies the user with an optional plain-text description. */
+public suspend fun TelegramBot.verifyUser(userId: UserId, description: String? = null): Unit =
+    execute(VerifyUser(userId, description))
+
+/** Verifies the user with a description formatted using the supplied parse mode. */
+public suspend fun TelegramBot.verifyUser(
+    userId: UserId,
+    description: String? = null,
+    customDescriptionParseMode: ParseMode?
+): Unit = execute(VerifyUser(userId, description, customDescriptionParseMode = customDescriptionParseMode))
+
+/** Verifies the user using an optional parse mode or raw description entities. */
 public suspend fun TelegramBot.verifyUser(
     userId: UserId,
     description: String? = null,
@@ -18,6 +29,15 @@ public suspend fun TelegramBot.verifyUser(
 
 public suspend fun TelegramBot.verifyUser(userId: UserId, description: TextSourcesList): Unit =
     execute(VerifyUser(userId, description))
+
+public suspend fun TelegramBot.verifyUser(chat: Chat, description: String? = null): Unit =
+    verifyUser(chat.id.toChatId(), description)
+
+public suspend fun TelegramBot.verifyUser(
+    chat: Chat,
+    description: String? = null,
+    customDescriptionParseMode: ParseMode?
+): Unit = verifyUser(chat.id.toChatId(), description, customDescriptionParseMode = customDescriptionParseMode)
 
 public suspend fun TelegramBot.verifyUser(
     chat: Chat,

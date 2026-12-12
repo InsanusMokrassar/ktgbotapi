@@ -14,6 +14,7 @@ import dev.inmo.tgbotapi.types.chat.Chat
 import dev.inmo.tgbotapi.types.message.abstracts.ContentMessage
 import dev.inmo.tgbotapi.types.message.abstracts.AccessibleMessage
 import dev.inmo.tgbotapi.types.message.content.MediaContent
+import dev.inmo.tgbotapi.types.message.content.PaidMediaInfoContent
 import dev.inmo.tgbotapi.types.message.content.TextedContent
 import dev.inmo.tgbotapi.types.message.content.WidgetContent
 import dev.inmo.tgbotapi.utils.RiskFeature
@@ -83,6 +84,20 @@ public suspend fun TelegramBot.editMessageCaption(
     return editMessageCaption(message.chat.id, message.messageId, text, parseMode, businessConnectionId, showCaptionAboveMedia, replyMarkup) as ContentMessage<WidgetContent>
 }
 
+/** Edits a paid media caption and returns the updated paid media message. */
+@JvmName("editPaidMediaMessageCaption")
+public suspend fun TelegramBot.editMessageCaption(
+    message: ContentMessage<PaidMediaInfoContent>,
+    text: String,
+    parseMode: ParseMode? = null,
+    businessConnectionId: BusinessConnectionId? = message.chat.id.businessConnectionId,
+    showCaptionAboveMedia: Boolean = false,
+    replyMarkup: InlineKeyboardMarkup? = null
+): ContentMessage<PaidMediaInfoContent> {
+    @Suppress("UNCHECKED_CAST")
+    return editMessageCaption(message.chat.id, message.messageId, text, parseMode, businessConnectionId, showCaptionAboveMedia, replyMarkup) as ContentMessage<PaidMediaInfoContent>
+}
+
 /**
  * Edits a caption by message ID using formatted entities. The returned content can be media, paid media or a widget.
  *
@@ -141,6 +156,19 @@ public suspend fun TelegramBot.editMessageCaption(
 ): ContentMessage<WidgetContent> {
     @Suppress("UNCHECKED_CAST")
     return editMessageCaption(message.chat.id, message.messageId, entities, businessConnectionId, showCaptionAboveMedia, replyMarkup) as ContentMessage<WidgetContent>
+}
+
+/** Edits a paid media caption using formatted text entities. */
+@JvmName("editPaidMediaMessageCaption")
+public suspend fun TelegramBot.editMessageCaption(
+    message: ContentMessage<PaidMediaInfoContent>,
+    entities: TextSourcesList,
+    businessConnectionId: BusinessConnectionId? = message.chat.id.businessConnectionId,
+    showCaptionAboveMedia: Boolean = false,
+    replyMarkup: InlineKeyboardMarkup? = null
+): ContentMessage<PaidMediaInfoContent> {
+    @Suppress("UNCHECKED_CAST")
+    return editMessageCaption(message.chat.id, message.messageId, entities, businessConnectionId, showCaptionAboveMedia, replyMarkup) as ContentMessage<PaidMediaInfoContent>
 }
 
 /**

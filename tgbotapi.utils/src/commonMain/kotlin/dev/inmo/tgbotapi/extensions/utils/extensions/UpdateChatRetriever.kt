@@ -25,6 +25,8 @@ fun CallbackQuery.sourceChat() = when (this) {
     is UnknownCallbackQueryType -> null
 }
 
+private val defaultWidgetQueryUpdateConverter: (WidgetQueryUpdate) -> Chat? = { it.data.chat }
+
 @PreviewFeature
 fun Update.sourceChatWithConverters(
     baseMessageUpdateConverter: (BaseMessageUpdate) -> Chat? = { it.data.chat },
@@ -51,6 +53,66 @@ fun Update.sourceChatWithConverters(
     deleteBusinessMessageUpdateConverter: (DeletedBusinessMessageUpdate) -> Chat? = { it.data.chat },
     paidMediaPurchasedUpdatesFlowConverter: (PaidMediaPurchasedUpdate) -> Chat? = { it.data.user },
     commonChatMemberUpdatedUpdateConverter: (CommonChatMemberUpdatedUpdate) -> Chat? = { it.data.chat }
+): Chat? = sourceChatWithConverters(
+    baseMessageUpdateConverter = baseMessageUpdateConverter,
+    chatJoinRequestUpdateConverter = chatJoinRequestUpdateConverter,
+    shippingQueryUpdateConverter = shippingQueryUpdateConverter,
+    pollAnswerUpdateConverter = pollAnswerUpdateConverter,
+    preCheckoutQueryUpdateConverter = preCheckoutQueryUpdateConverter,
+    callbackQueryUpdateConverter = callbackQueryUpdateConverter,
+    chosenInlineResultUpdateConverter = chosenInlineResultUpdateConverter,
+    inlineQueryUpdateConverter = inlineQueryUpdateConverter,
+    pollUpdateConverter = pollUpdateConverter,
+    channelPostUpdateConverter = channelPostUpdateConverter,
+    messageUpdateConverter = messageUpdateConverter,
+    editChannelPostUpdateConverter = editChannelPostUpdateConverter,
+    editMessageUpdateConverter = editMessageUpdateConverter,
+    myChatMemberUpdatedUpdateConverter = myChatMemberUpdatedUpdateConverter,
+    chatMessageReactionUpdatedUpdateConverter = chatMessageReactionUpdatedUpdateConverter,
+    chatMessageReactionsCountUpdatedUpdateConverter = chatMessageReactionsCountUpdatedUpdateConverter,
+    chatBoostUpdatedUpdateFlow = chatBoostUpdatedUpdateFlow,
+    chatBoostRemovedUpdateFlow = chatBoostRemovedUpdateFlow,
+    businessConnectionUpdateConverter = businessConnectionUpdateConverter,
+    businessMessageUpdateConverter = businessMessageUpdateConverter,
+    editBusinessMessageUpdateConverter = editBusinessMessageUpdateConverter,
+    deleteBusinessMessageUpdateConverter = deleteBusinessMessageUpdateConverter,
+    paidMediaPurchasedUpdatesFlowConverter = paidMediaPurchasedUpdatesFlowConverter,
+    widgetQueryUpdateConverter = defaultWidgetQueryUpdateConverter,
+    commonChatMemberUpdatedUpdateConverter = commonChatMemberUpdatedUpdateConverter
+)
+
+/**
+ * Resolves the source chat using per-update converters.
+ * [widgetQueryUpdateConverter] defaults to the query's chat, and [sharedWidgetQueryUpdateConverter] defaults to null.
+ */
+@PreviewFeature
+fun Update.sourceChatWithConverters(
+    baseMessageUpdateConverter: (BaseMessageUpdate) -> Chat? = { it.data.chat },
+    chatJoinRequestUpdateConverter: (ChatJoinRequestUpdate) -> Chat? = { it.data.chat },
+    shippingQueryUpdateConverter: (ShippingQueryUpdate) -> Chat? = { null },
+    pollAnswerUpdateConverter: (PollAnswerUpdate) -> Chat? = { null },
+    preCheckoutQueryUpdateConverter: (PreCheckoutQueryUpdate) -> Chat? = { it.data.from },
+    callbackQueryUpdateConverter: (CallbackQueryUpdate) -> Chat? = { it.data.sourceChat() },
+    chosenInlineResultUpdateConverter: (ChosenInlineResultUpdate) -> Chat? = { null },
+    inlineQueryUpdateConverter: (InlineQueryUpdate) -> Chat? = { null },
+    pollUpdateConverter: (PollUpdate) -> Chat? = { null },
+    channelPostUpdateConverter: (ChannelPostUpdate) -> Chat? = { it.data.chat },
+    messageUpdateConverter: (MessageUpdate) -> Chat? = { it.data.chat },
+    editChannelPostUpdateConverter: (EditChannelPostUpdate) -> Chat? = { it.data.chat },
+    editMessageUpdateConverter: (EditMessageUpdate) -> Chat? = { it.data.chat },
+    myChatMemberUpdatedUpdateConverter: (MyChatMemberUpdatedUpdate) -> Chat? = { it.data.chat },
+    chatMessageReactionUpdatedUpdateConverter: (ChatMessageReactionUpdatedUpdate) -> Chat? = { it.data.chat },
+    chatMessageReactionsCountUpdatedUpdateConverter: (ChatMessageReactionsCountUpdatedUpdate) -> Chat? = { it.data.chat },
+    chatBoostUpdatedUpdateFlow: (ChatBoostUpdatedUpdate) -> Chat? = { it.data.chat },
+    chatBoostRemovedUpdateFlow: (ChatBoostRemovedUpdate) -> Chat? = { it.data.chat },
+    businessConnectionUpdateConverter: (BusinessConnectionUpdate) -> Chat? = { it.data.user },
+    businessMessageUpdateConverter: (BusinessMessageUpdate) -> Chat? = { it.data.chat },
+    editBusinessMessageUpdateConverter: (EditBusinessMessageUpdate) -> Chat? = { it.data.chat },
+    deleteBusinessMessageUpdateConverter: (DeletedBusinessMessageUpdate) -> Chat? = { it.data.chat },
+    paidMediaPurchasedUpdatesFlowConverter: (PaidMediaPurchasedUpdate) -> Chat? = { it.data.user },
+    widgetQueryUpdateConverter: (WidgetQueryUpdate) -> Chat? = defaultWidgetQueryUpdateConverter,
+    sharedWidgetQueryUpdateConverter: (SharedWidgetQueryUpdate) -> Chat? = { null },
+    commonChatMemberUpdatedUpdateConverter: (CommonChatMemberUpdatedUpdate) -> Chat? = { it.data.chat }
 ): Chat? = when (this) {
     is BaseMessageUpdate -> baseMessageUpdateConverter(this)
     is ChatJoinRequestUpdate -> chatJoinRequestUpdateConverter(this)
@@ -58,8 +120,8 @@ fun Update.sourceChatWithConverters(
     is PollAnswerUpdate -> pollAnswerUpdateConverter(this)
     is PreCheckoutQueryUpdate -> preCheckoutQueryUpdateConverter(this)
     is CallbackQueryUpdate -> callbackQueryUpdateConverter(this)
-    is WidgetQueryUpdate -> data.chat
-    is SharedWidgetQueryUpdate -> null
+    is WidgetQueryUpdate -> widgetQueryUpdateConverter(this)
+    is SharedWidgetQueryUpdate -> sharedWidgetQueryUpdateConverter(this)
     is ChosenInlineResultUpdate -> chosenInlineResultUpdateConverter(this)
     is InlineQueryUpdate -> inlineQueryUpdateConverter(this)
     is PollUpdate -> pollUpdateConverter(this)

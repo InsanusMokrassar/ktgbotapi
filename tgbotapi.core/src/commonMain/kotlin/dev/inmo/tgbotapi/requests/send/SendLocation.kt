@@ -2,6 +2,7 @@ package dev.inmo.tgbotapi.requests.send
 
 import dev.inmo.micro_utils.common.Warning
 import dev.inmo.tgbotapi.abstracts.*
+import dev.inmo.tgbotapi.abstracts.types.ChatRequest
 import dev.inmo.tgbotapi.requests.send.abstracts.*
 import dev.inmo.tgbotapi.types.*
 import dev.inmo.tgbotapi.types.business_connection.BusinessConnectionId
@@ -208,12 +209,12 @@ sealed interface SendLocation<T : LocationContent> : SendContentMessageRequest<C
     override fun method(): String = "sendLocation"
 
     /**
-     * A location with active updates for [livePeriod] seconds. Use [Static] for an ephemeral location.
+     * A location sent to [chatId] with active updates for [livePeriod] seconds. Use [Static] for an ephemeral location.
      */
     @Serializable
     data class Live @Warning("Direct use of the primary constructor is discouraged. Use the chat overload.") constructor(
         @SerialName(chatIdField)
-        override val chatId: ChatIdentifier? = null,
+        override val chatId: ChatIdentifier,
         @SerialName(latitudeField)
         override val latitude: Double,
         @SerialName(longitudeField)
@@ -256,7 +257,7 @@ sealed interface SendLocation<T : LocationContent> : SendContentMessageRequest<C
         override val replyParameters: ReplyParameters? = null,
         @SerialName(replyMarkupField)
         override val replyMarkup: KeyboardMarkup? = null
-    ) : SendLocation<LiveLocationContent> {
+    ) : SendLocation<LiveLocationContent>, ChatRequest {
         /** Sends a live location to [chatId]. */
         @OptIn(Warning::class)
         constructor(
@@ -304,7 +305,6 @@ sealed interface SendLocation<T : LocationContent> : SendContentMessageRequest<C
             get() = serializer()
 
         init {
-            requireSendMessageTarget(chatId, ephemeralMessageParameters)
             require(ephemeralMessageParameters == null) { "An ephemeral location must be sent as a static location" }
             if (livePeriod !in livePeriodLimit) {
                 error("Live period for sending location must be in $livePeriodLimit, but was $livePeriod")
@@ -503,7 +503,7 @@ sealed interface SendLocation<T : LocationContent> : SendContentMessageRequest<C
                     replyMarkup = surrogate.replyMarkup
                 )
                 else -> Live(
-                    chatId = surrogate.chatId,
+                    chatId = requireNotNull(surrogate.chatId) { "A chat ID is required for a live location" },
                     latitude = surrogate.latitude,
                     longitude = surrogate.longitude,
                     livePeriod = surrogate.livePeriod,

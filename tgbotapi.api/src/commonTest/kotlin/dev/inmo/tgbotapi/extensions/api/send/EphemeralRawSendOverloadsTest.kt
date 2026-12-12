@@ -3,6 +3,8 @@ package dev.inmo.tgbotapi.extensions.api.send
 import dev.inmo.tgbotapi.bot.RequestsExecutor
 import dev.inmo.tgbotapi.requests.abstracts.Request
 import dev.inmo.tgbotapi.requests.send.SendContact
+import dev.inmo.tgbotapi.requests.send.SendRichMessage
+import dev.inmo.tgbotapi.requests.send.SendTextMessage
 import dev.inmo.tgbotapi.types.CallbackQueryId
 import dev.inmo.tgbotapi.types.ChatId
 import dev.inmo.tgbotapi.types.Contact
@@ -10,8 +12,13 @@ import dev.inmo.tgbotapi.types.EphemeralChatId
 import dev.inmo.tgbotapi.types.EphemeralMessageId
 import dev.inmo.tgbotapi.types.EphemeralMessageParameters
 import dev.inmo.tgbotapi.types.MessageId
+import dev.inmo.tgbotapi.types.MessageThreadId
 import dev.inmo.tgbotapi.types.RawChatId
 import dev.inmo.tgbotapi.types.ReplyParameters
+import dev.inmo.tgbotapi.types.message.HTML
+import dev.inmo.tgbotapi.types.message.textsources.boldTextSource
+import dev.inmo.tgbotapi.types.rich.InputRichMessageHTML
+import kotlinx.serialization.json.Json
 import kotlin.coroutines.Continuation
 import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.coroutines.startCoroutine
@@ -122,6 +129,73 @@ class EphemeralRawSendOverloadsTest {
         val reply = assertIs<ReplyParameters.Chat>(request.replyParameters)
         assertNull(reply.chatIdentifier)
         assertEquals(messageId, reply.messageId)
+    }
+
+    @Test
+    fun callbackIdRepliesToRegularMessagesKeepTheSourceAndOptions() {
+        val chatId = ChatId(RawChatId(8))
+        val messageId = MessageId(12)
+        val source = Json { ignoreUnknownKeys = true }.decodeFromString(
+            SendTextMessage(chatId, "Source").resultDeserializer,
+            """{"message_id":12,"date":1,"chat":{"id":8,"type":"private","first_name":"Alice"},"from":{"id":7,"is_bot":false,"first_name":"Alice"},"text":"Source"}"""
+        )
+        val callback = CallbackQueryId("reply")
+        val thread = MessageThreadId(9)
+        val direct = assertIs<SendTextMessage>(CapturingBot().capture {
+            reply(
+                source,
+                "<b>Reply</b>",
+                callback,
+                parseMode = HTML,
+                replyInThreadId = thread,
+                replaceCallbackQueryMessage = true,
+                protectContent = true
+            )
+        })
+        val withEntities = assertIs<SendTextMessage>(CapturingBot().capture {
+            reply(chatId, messageId, listOf(boldTextSource("Reply")), callback, replaceCallbackQueryMessage = true)
+        })
+
+        assertEquals(HTML, direct.parseMode)
+        assertEquals(thread, direct.threadId)
+        assertTrue(direct.protectContent)
+        assertEquals(listOf(boldTextSource("Reply")), withEntities.textSources)
+        for (request in listOf(direct, withEntities)) {
+            assertNull(request.chatId)
+            assertEquals(
+                EphemeralMessageParameters(callbackQueryId = callback, replaceCallbackQueryMessage = true),
+                request.ephemeralMessageParameters
+            )
+            val target = assertIs<ReplyParameters.Chat>(request.replyParameters)
+            assertNull(target.chatIdentifier)
+            assertEquals(messageId, target.messageId)
+        }
+    }
+
+    @Test
+    fun callbackIdRepliesKeepTheEphemeralSourceAcrossEntryPoints() {
+        val callback = CallbackQueryId("pressed")
+        val messageId = EphemeralMessageId(27)
+        val richMessage = InputRichMessageHTML("<b>Reply</b>")
+        val rich = assertIs<SendRichMessage>(CapturingBot().capture {
+            reply(callback, messageId, richMessage, replaceCallbackQueryMessage = false)
+        })
+        val namedRich = CapturingBot().capture {
+            replyToEphemeralRichMessage(callback, messageId, richMessage, replaceCallbackQueryMessage = false)
+        }
+        val text = assertIs<SendTextMessage>(CapturingBot().capture {
+            replyToEphemeral(callback, messageId, "Reply", replaceCallbackQueryMessage = false)
+        })
+        val target = EphemeralMessageParameters(callbackQueryId = callback, replaceCallbackQueryMessage = false)
+
+        assertEquals(rich, namedRich)
+        assertEquals(richMessage, rich.richMessage)
+        assertNull(rich.chatId)
+        assertEquals(target, rich.ephemeralMessageParameters)
+        assertEquals(ReplyParameters(messageId), rich.replyParameters)
+        assertNull(text.chatId)
+        assertEquals(target, text.ephemeralMessageParameters)
+        assertEquals(rich.replyParameters, text.replyParameters)
     }
 
     @Test

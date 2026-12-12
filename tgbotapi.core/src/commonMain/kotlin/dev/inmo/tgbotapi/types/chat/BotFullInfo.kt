@@ -49,4 +49,8 @@ data class BotFullInfo(
     @EncodeDefault
     @SerialName(isBotField)
     val isBot: Boolean = true
+
+    @Deprecated("Use allowsUsersToCreateTopics", ReplaceWith("allowsUsersToCreateTopics"))
+    val allowUsersToCreateTopics: Boolean
+        get() = allowsUsersToCreateTopics
 }

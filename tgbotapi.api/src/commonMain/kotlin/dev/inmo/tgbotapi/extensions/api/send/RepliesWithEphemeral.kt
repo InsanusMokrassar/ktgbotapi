@@ -105,6 +105,45 @@ public suspend inline fun TelegramBot.replyRichMessage(
     replyMarkup = replyMarkup
 )
 
+/** Replies to the source message using [callbackQueryId] as the destination. */
+public suspend fun TelegramBot.replyRichMessage(
+    callbackQueryId: CallbackQueryId,
+    replyToEphemeralMessageId: EphemeralMessageId,
+    richMessage: InputRichMessage,
+    replyInThreadId: MessageThreadId? = null,
+    replyInDirectMessageThreadId: DirectMessageThreadId? = null,
+    replyInBusinessConnectionId: BusinessConnectionId? = null,
+    replaceCallbackQueryMessage: Boolean? = null,
+    disableNotification: Boolean = false,
+    protectContent: Boolean = false,
+    allowPaidBroadcast: Boolean = false,
+    effectId: EffectId? = null,
+    suggestedPostParameters: SuggestedPostParameters? = null,
+    allowSendingWithoutReply: Boolean? = null,
+    checklistTaskId: ChecklistTaskId? = null,
+    pollOptionId: PollOptionPersistentId? = null,
+    replyMarkup: KeyboardMarkup? = null
+): ChatContentMessage<RichMessageContent> = replyRichMessage(
+    ephemeralMessageParameters = EphemeralMessageParameters(
+        callbackQueryId = callbackQueryId,
+        replaceCallbackQueryMessage = replaceCallbackQueryMessage
+    ),
+    replyToEphemeralMessageId = replyToEphemeralMessageId,
+    richMessage = richMessage,
+    replyInThreadId = replyInThreadId,
+    replyInDirectMessageThreadId = replyInDirectMessageThreadId,
+    replyInBusinessConnectionId = replyInBusinessConnectionId,
+    disableNotification = disableNotification,
+    protectContent = protectContent,
+    allowPaidBroadcast = allowPaidBroadcast,
+    effectId = effectId,
+    suggestedPostParameters = suggestedPostParameters,
+    allowSendingWithoutReply = allowSendingWithoutReply,
+    checklistTaskId = checklistTaskId,
+    pollOptionId = pollOptionId,
+    replyMarkup = replyMarkup
+)
+
 public suspend inline fun TelegramBot.reply(
     replyInChatId: IdChatIdentifier,
     receiverUserId: UserId,
@@ -176,6 +215,45 @@ public suspend inline fun TelegramBot.reply(
     replyMarkup = replyMarkup
 )
 
+/** Replies to the source message using [callbackQueryId] as the destination. */
+public suspend fun TelegramBot.reply(
+    callbackQueryId: CallbackQueryId,
+    replyToEphemeralMessageId: EphemeralMessageId,
+    richMessage: InputRichMessage,
+    replyInThreadId: MessageThreadId? = null,
+    replyInDirectMessageThreadId: DirectMessageThreadId? = null,
+    replyInBusinessConnectionId: BusinessConnectionId? = null,
+    replaceCallbackQueryMessage: Boolean? = null,
+    disableNotification: Boolean = false,
+    protectContent: Boolean = false,
+    allowPaidBroadcast: Boolean = false,
+    effectId: EffectId? = null,
+    suggestedPostParameters: SuggestedPostParameters? = null,
+    allowSendingWithoutReply: Boolean? = null,
+    checklistTaskId: ChecklistTaskId? = null,
+    pollOptionId: PollOptionPersistentId? = null,
+    replyMarkup: KeyboardMarkup? = null
+): ChatContentMessage<RichMessageContent> = reply(
+    ephemeralMessageParameters = EphemeralMessageParameters(
+        callbackQueryId = callbackQueryId,
+        replaceCallbackQueryMessage = replaceCallbackQueryMessage
+    ),
+    replyToEphemeralMessageId = replyToEphemeralMessageId,
+    richMessage = richMessage,
+    replyInThreadId = replyInThreadId,
+    replyInDirectMessageThreadId = replyInDirectMessageThreadId,
+    replyInBusinessConnectionId = replyInBusinessConnectionId,
+    disableNotification = disableNotification,
+    protectContent = protectContent,
+    allowPaidBroadcast = allowPaidBroadcast,
+    effectId = effectId,
+    suggestedPostParameters = suggestedPostParameters,
+    allowSendingWithoutReply = allowSendingWithoutReply,
+    checklistTaskId = checklistTaskId,
+    pollOptionId = pollOptionId,
+    replyMarkup = replyMarkup
+)
+
 public suspend inline fun TelegramBot.reply(
     replyInChatId: IdChatIdentifier,
     receiverUserId: UserId,
@@ -571,6 +649,49 @@ public suspend inline fun TelegramBot.reply(
     replyMarkup = replyMarkup
 )
 
+/** Replies to the source message using [callbackQueryId] as the destination. */
+public suspend fun TelegramBot.reply(
+    callbackQueryId: CallbackQueryId,
+    replyToEphemeralMessageId: EphemeralMessageId,
+    text: String,
+    parseMode: ParseMode? = null,
+    linkPreviewOptions: LinkPreviewOptions? = null,
+    replyInThreadId: MessageThreadId? = null,
+    replyInDirectMessageThreadId: DirectMessageThreadId? = null,
+    replyInBusinessConnectionId: BusinessConnectionId? = null,
+    replaceCallbackQueryMessage: Boolean? = null,
+    disableNotification: Boolean = false,
+    protectContent: Boolean = false,
+    allowPaidBroadcast: Boolean = false,
+    effectId: EffectId? = null,
+    suggestedPostParameters: SuggestedPostParameters? = null,
+    allowSendingWithoutReply: Boolean? = null,
+    checklistTaskId: ChecklistTaskId? = null,
+    pollOptionId: PollOptionPersistentId? = null,
+    replyMarkup: KeyboardMarkup? = null
+): ChatContentMessage<TextContent> = reply(
+    ephemeralMessageParameters = EphemeralMessageParameters(
+        callbackQueryId = callbackQueryId,
+        replaceCallbackQueryMessage = replaceCallbackQueryMessage
+    ),
+    replyToEphemeralMessageId = replyToEphemeralMessageId,
+    text = text,
+    parseMode = parseMode,
+    linkPreviewOptions = linkPreviewOptions,
+    replyInThreadId = replyInThreadId,
+    replyInDirectMessageThreadId = replyInDirectMessageThreadId,
+    replyInBusinessConnectionId = replyInBusinessConnectionId,
+    disableNotification = disableNotification,
+    protectContent = protectContent,
+    allowPaidBroadcast = allowPaidBroadcast,
+    effectId = effectId,
+    suggestedPostParameters = suggestedPostParameters,
+    allowSendingWithoutReply = allowSendingWithoutReply,
+    checklistTaskId = checklistTaskId,
+    pollOptionId = pollOptionId,
+    replyMarkup = replyMarkup
+)
+
 public suspend inline fun TelegramBot.reply(
     replyInChatId: IdChatIdentifier,
     receiverUserId: UserId,
@@ -647,6 +768,47 @@ public suspend inline fun TelegramBot.reply(
         checklistTaskId = checklistTaskId,
         pollOptionId = pollOptionId,
     ),
+    replyMarkup = replyMarkup
+)
+
+/** Replies to the source message using [callbackQueryId] as the destination. */
+public suspend fun TelegramBot.reply(
+    callbackQueryId: CallbackQueryId,
+    replyToEphemeralMessageId: EphemeralMessageId,
+    entities: TextSourcesList,
+    linkPreviewOptions: LinkPreviewOptions? = null,
+    replyInThreadId: MessageThreadId? = null,
+    replyInDirectMessageThreadId: DirectMessageThreadId? = null,
+    replyInBusinessConnectionId: BusinessConnectionId? = null,
+    replaceCallbackQueryMessage: Boolean? = null,
+    disableNotification: Boolean = false,
+    protectContent: Boolean = false,
+    allowPaidBroadcast: Boolean = false,
+    effectId: EffectId? = null,
+    suggestedPostParameters: SuggestedPostParameters? = null,
+    allowSendingWithoutReply: Boolean? = null,
+    checklistTaskId: ChecklistTaskId? = null,
+    pollOptionId: PollOptionPersistentId? = null,
+    replyMarkup: KeyboardMarkup? = null
+): ChatContentMessage<TextContent> = reply(
+    ephemeralMessageParameters = EphemeralMessageParameters(
+        callbackQueryId = callbackQueryId,
+        replaceCallbackQueryMessage = replaceCallbackQueryMessage
+    ),
+    replyToEphemeralMessageId = replyToEphemeralMessageId,
+    entities = entities,
+    linkPreviewOptions = linkPreviewOptions,
+    replyInThreadId = replyInThreadId,
+    replyInDirectMessageThreadId = replyInDirectMessageThreadId,
+    replyInBusinessConnectionId = replyInBusinessConnectionId,
+    disableNotification = disableNotification,
+    protectContent = protectContent,
+    allowPaidBroadcast = allowPaidBroadcast,
+    effectId = effectId,
+    suggestedPostParameters = suggestedPostParameters,
+    allowSendingWithoutReply = allowSendingWithoutReply,
+    checklistTaskId = checklistTaskId,
+    pollOptionId = pollOptionId,
     replyMarkup = replyMarkup
 )
 

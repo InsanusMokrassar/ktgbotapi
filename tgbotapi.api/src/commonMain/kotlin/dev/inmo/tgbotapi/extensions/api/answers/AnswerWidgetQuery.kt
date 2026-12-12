@@ -10,3 +10,6 @@ public suspend fun TelegramBot.answerWidgetQuery(widgetQueryId: WidgetQueryId, d
 
 public suspend fun TelegramBot.answerWidgetQuery(query: WidgetQuerySource, data: String? = null): Unit =
     answerWidgetQuery(query.id, data)
+
+public suspend fun TelegramBot.answer(query: WidgetQuerySource, data: String? = null): Unit =
+    answerWidgetQuery(query, data)

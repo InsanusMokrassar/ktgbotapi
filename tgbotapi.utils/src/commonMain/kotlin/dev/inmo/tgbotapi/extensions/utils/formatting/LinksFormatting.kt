@@ -32,6 +32,10 @@ fun Username.link(threadId: MessageThreadId?) = makeUsernameLink(withoutAt, thre
 
 /** Opens the bot owner's invitation dialog for the bot's private chat. */
 fun makeBotInviteLink(username: Username): String = "$internalLinkBeginning/botinvite/${username.withoutAt}"
+
+/** Opens the bot owner's invitation dialog using a username with or without a leading `@`. */
+fun makeBotInviteLink(username: String): String = makeBotInviteLink(username.toUsername())
+
 inline val Username.deepLinkPrefix
     get() = makeUsernameDeepLinkPrefix(withoutAt)
 inline val Username.startattachPrefix

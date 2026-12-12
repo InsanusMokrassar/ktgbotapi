@@ -1,5 +1,6 @@
 package dev.inmo.tgbotapi.requests.verifications
 
+import dev.inmo.micro_utils.common.Warning
 import dev.inmo.tgbotapi.requests.abstracts.SimpleRequest
 import dev.inmo.tgbotapi.types.*
 import dev.inmo.tgbotapi.types.message.ParseMode
@@ -29,6 +30,15 @@ data class VerifyUser(
     init {
         requireVerificationDescriptionFormat(customDescriptionParseMode, customDescriptionEntities)
     }
+
+    /** Verifies the user with an optional plain description. */
+    constructor(userId: UserId, description: String? = null) :
+        this(userId, description, customDescriptionParseMode = null)
+
+    /** Verifies the user with an optional description formatted using [customDescriptionParseMode]. */
+    @OptIn(Warning::class)
+    constructor(userId: UserId, description: String? = null, customDescriptionParseMode: ParseMode?) :
+        this(userId, description, customDescriptionParseMode, customDescriptionEntities = null)
 
     constructor(userId: UserId, description: TextSourcesList) :
         this(userId, description.makeString(), customDescriptionEntities = description.toRawMessageEntities())

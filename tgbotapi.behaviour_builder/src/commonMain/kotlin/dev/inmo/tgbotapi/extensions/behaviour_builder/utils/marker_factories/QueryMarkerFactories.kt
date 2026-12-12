@@ -6,6 +6,7 @@ import dev.inmo.tgbotapi.types.payments.ShippingQuery
 import dev.inmo.tgbotapi.types.queries.callback.CallbackQuery
 import dev.inmo.tgbotapi.types.widgets.WidgetQuerySource
 
+/** Groups widget queries by the sender's stable user ID. */
 object ByUserWidgetQueryMarkerFactory : MarkerFactory<WidgetQuerySource, Any> {
     override suspend fun invoke(data: WidgetQuerySource) = data.from.id
 }

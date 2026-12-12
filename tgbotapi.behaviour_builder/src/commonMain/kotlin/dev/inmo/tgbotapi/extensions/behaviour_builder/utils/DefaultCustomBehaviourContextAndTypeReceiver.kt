@@ -87,6 +87,7 @@ class DefaultCustomBehaviourContextAndTypeReceiver<BC : BehaviourContext, R, U :
      * Lightweight provider of bot information bound to a [BehaviourContext].
      *
      * Implementations must return the current [BotFullInfo] instance, computing it if necessary.
+     * Custom providers that previously returned ExtendedBot can obtain [BotFullInfo] by executing [GetMe].
      */
     fun interface IReceiver {
         /**

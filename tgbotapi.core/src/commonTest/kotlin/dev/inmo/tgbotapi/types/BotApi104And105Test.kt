@@ -34,10 +34,14 @@ class BotApi104And105Test {
         assertEquals(listOf(Username("@example_bot"), Username("@example_ai")), info.activeUsernames)
         assertEquals("Search", info.inlineQueryPlaceholder)
         assertTrue(info.needsInlineQueryLocation && info.hasTopicSidebar && info.allowsUsersToCreateTopics)
+        @Suppress("DEPRECATION")
+        assertTrue(info.allowUsersToCreateTopics)
         val encoded = json.encodeToJsonElement(BotFullInfo.serializer(), info).jsonObject
         assertEquals(JsonPrimitive(true), encoded["is_bot"])
         assertEquals(JsonPrimitive("example_bot"), encoded["username"])
         assertEquals(JsonPrimitive("example_ai"), encoded.getValue("active_usernames").jsonArray.last())
+        assertEquals(JsonPrimitive(true), encoded["allows_users_to_create_topics"])
+        assertFalse("allowUsersToCreateTopics" in encoded)
         assertIs<CommonBot>(json.decodeFromString<User>("""{"id":123,"is_bot":true,"first_name":"Example"}"""))
     }
 
@@ -87,6 +91,17 @@ class BotApi104And105Test {
     }
 
     @Test
+    fun plainVerificationRetainsItsWireShape() {
+        val user = VerifyUser(1L.toChatId())
+        val chat = VerifyChat(Username("@example_chat"), "Help")
+
+        assertEquals(json.parseToJsonElement("""{"user_id":1}"""), json.encodeToJsonElement(user))
+        val chatWire = """{"chat_id":"@example_chat","custom_description":"Help"}"""
+        assertEquals(json.parseToJsonElement(chatWire), json.encodeToJsonElement(chat))
+        assertEquals(chat, json.decodeFromString<VerifyChat>(chatWire))
+    }
+
+    @Test
     fun tonAndBankCardEntitiesRetainUtf16OffsetsAndTypes() {
         val text = "🚀 address 1234"
         val raw = listOf(RawMessageEntity("ton_address", 3, 7), RawMessageEntity("bank_card_number", 11, 4))
@@ -115,6 +130,13 @@ class BotApi104And105Test {
                 divider()
             }, credit = RichTextPlain("owner"))
         }.single()
+        val trailingLambda = buildInputRichBlocks {
+            expandableBlockQuotationWithBlocks(credit = RichTextPlain("owner")) {
+                paragraph("first")
+                divider()
+            }
+        }.single()
+        assertEquals(nested, trailingLambda)
         assertEquals(2, nested.subBlocks.size)
         val stored = json.encodeToJsonElement(InputRichBlockSerializer, nested)
         assertEquals(nested, json.decodeFromJsonElement(InputRichBlockSerializer, stored))
