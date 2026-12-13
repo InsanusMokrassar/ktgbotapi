@@ -56,7 +56,8 @@ inline fun VideoFile.toTelegramMediaVideo(
     parseMode: ParseMode? = null,
     spoilered: Boolean = false,
     showCaptionAboveMedia: Boolean = false,
-    startTimestamp: Seconds? = this.startTimestamp
+    startTimestamp: Seconds? = this.startTimestamp,
+    supportsStreaming: Boolean = false
 ) = TelegramMediaVideo(
     file = fileId,
     text = text,
@@ -68,7 +69,8 @@ inline fun VideoFile.toTelegramMediaVideo(
     width = width,
     height = height,
     duration = duration,
-    thumb = thumbnail ?.fileId
+    thumb = thumbnail ?.fileId,
+    supportsStreaming = supportsStreaming
 )
 
 @Suppress("NOTHING_TO_INLINE")
@@ -76,7 +78,8 @@ inline fun VideoFile.toTelegramMediaVideo(
     textSources: TextSourcesList,
     spoilered: Boolean = false,
     showCaptionAboveMedia: Boolean = false,
-    startTimestamp: Seconds? = this.startTimestamp
+    startTimestamp: Seconds? = this.startTimestamp,
+    supportsStreaming: Boolean = false
 ) = TelegramMediaVideo(
     file = fileId,
     entities = textSources,
@@ -87,15 +90,17 @@ inline fun VideoFile.toTelegramMediaVideo(
     width = width,
     height = height,
     duration = duration,
-    thumb = thumbnail ?.fileId
+    thumb = thumbnail ?.fileId,
+    supportsStreaming = supportsStreaming
 )
 @Suppress("NOTHING_TO_INLINE")
-inline fun VideoFile.toTelegramPaidMediaVideo() = TelegramPaidMediaVideo(
+inline fun VideoFile.toTelegramPaidMediaVideo(supportsStreaming: Boolean = false) = TelegramPaidMediaVideo(
     file = fileId,
     width = width,
     height = height,
     duration = duration,
     cover = cover ?.fileId,
     startTimestamp = startTimestamp,
-    thumb = thumbnail ?.fileId
+    thumb = thumbnail ?.fileId,
+    supportsStreaming = supportsStreaming
 )

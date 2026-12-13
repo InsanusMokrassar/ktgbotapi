@@ -13,7 +13,9 @@
 * `AreaPosition` replaces the `StoryAreaPosition` class used by `StoryArea`. The old Kotlin name remains available as a deprecated typealias
 * Exhaustive `when` expressions over `TextedContent`, `InputMessageContent`, `RichTextEntity`, `MultilevelTextSource` and `WriteAccessAllowed` must handle the new widget, text entity and invitation variants
 
-**Migration advice**: Use `BotFullInfo` for the bot's own capabilities and `CommonBot` for bot users in updates. Custom Behaviour Builder bot info providers implement `IReceiver` with a `BotFullInfo` return type. For a known chat, pass `chatId` and optionally `receiverUserId`. To reply to a callback, pass `ephemeralMessageParameters = EphemeralMessageParameters(callbackQueryId = id)` or use a `callbackQueryId` overload for text or rich replies. Omit the destination chat argument for callback replies. Recompile JVM clients that use the changed send signatures. Pass a typed media, paid media or widget message to `editMessageCaption` to retain the content type. Read expandable quotation contents from `blocks`. Recompile JVM clients that use `StoryAreaPosition`
+**Migration advice**: Use `BotFullInfo` for the bot's own capabilities and `CommonBot` for bot users in updates. Custom Behaviour Builder bot info providers implement `IReceiver` with a `BotFullInfo` return type. For a known chat, pass `chatId` and optionally `receiverUserId`. To reply to a callback, pass `ephemeralMessageParameters = EphemeralMessageParameters(callbackQueryId = id)` or use a `callbackQueryId` overload for text or rich replies. Omit the destination chat argument for callback replies. Recompile JVM clients that use the changed send, video reply or video media factory and converter signatures. Pass a typed media, paid media or widget message to `editMessageCaption` to retain the content type. Read expandable quotation contents from `blocks`. Recompile JVM clients that use `StoryAreaPosition`
+
+Give affected Kotlin callable references an expected function type or wrap the call in a lambda to keep the previous argument list. For the paid video converter, use `val convert: (VideoFile) -> TelegramPaidMediaVideo = VideoFile::toTelegramPaidMediaVideo`.
 
 **Compatibility note**: Both expandable quotation types accept the single-text constructor and decode stored Bot API 10.3 quotations by wrapping the text in a paragraph. `BotFullInfo.allowUsersToCreateTopics` is a deprecated alias for `allowsUsersToCreateTopics`. `PrivateContentMessageImpl`, `PrivateForumContentMessageImpl` and `ChannelContentMessageImpl` append nullable ephemeral fields, preserving positional arguments and `componentN` order. Recompile JVM callers that construct or copy these message classes
 
@@ -32,6 +34,7 @@
     * (`Gifts`) Added `GetUniqueGift` to retrieve a `Gift.Unique` by `UniqueGiftName` and `DeleteBusinessAccountGift` to delete a regular business gift without converting the gift to Stars
     * (`General`) Added `RichTextTonAddress` and the `TonAddressTextSource`/`BankCardNumberTextSource` message entities with formatting builders
     * (`General`) Fixed venue messages being decoded as plain locations when Telegram returns both `venue` and `location`
+    * (`Video`) Use `supports_streaming` in `SendVideo` and expose `supportsStreaming` in `TelegramMediaVideo` factories and video-to-media converters
     * (`General`) Added plain-text, parse-mode and explicit-entity forms to `VerifyUser` and `VerifyChat` for verification descriptions with text links. The plain-text forms retain the previous constructor signatures
     * (`General`) Added the `PaidMessagesWaived` service message
     * (`General`) Documented the `agent`, `ai`, `app`, `game` and `gay` secondary username suffixes available to Premium bot owners in `KeyboardButtonRequestManagedBot.suggestedUsername`
@@ -46,6 +49,7 @@
     * (`Widgets`) Added `sendWidget`/`sendSharedWidget` extensions and generic `send`/`reply` overloads for both inline widget content types
     * (`Widgets`) Added `answerWidgetQuery` and `answer` for widget queries, `editMessageWidgetData` (chat or inline message) and `editSharedWidgetData`
     * (`General`) Added typed `editMessageCaption` overloads for `WidgetContent` and `PaidMediaInfoContent`
+    * (`Video`) Forward `supportsStreaming` in video replies addressed by chat and message identifiers, including `replyToEphemeralWithVideo`
     * (`Ephemeral messages`) Split direct sends, generic sends and replies into chat and callback-only overloads. A chat can supply a receiver through `receiverUserId` or an `EphemeralChatId`. Text and rich replies accept a `CallbackQueryId` directly
     * (`Chat share themes`) Added the `getChatShareThemeBackdrops` extension
     * (`Gifts`) Added `getUniqueGift` and `deleteBusinessAccountGift` extensions

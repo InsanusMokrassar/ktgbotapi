@@ -637,6 +637,11 @@ public suspend fun TelegramBot.replyToEphemeralWithDocument(
     replyMarkup = replyMarkup
 )
 
+/**
+ * Sends a video reply to the ephemeral message addressed to [receiverUserId].
+ *
+ * @param supportsStreaming Set to `true` when the uploaded video is suitable for streaming.
+ */
 public suspend fun TelegramBot.replyToEphemeralWithVideo(
     chatId: ChatIdentifier,
     receiverUserId: UserId,
@@ -645,18 +650,24 @@ public suspend fun TelegramBot.replyToEphemeralWithVideo(
     text: String? = null,
     parseMode: ParseMode? = null,
     allowSendingWithoutReply: Boolean? = null,
-    replyMarkup: KeyboardMarkup? = null
+    replyMarkup: KeyboardMarkup? = null,
+    supportsStreaming: Boolean = false
 ): ChatContentMessage<VideoContent> = sendVideo(
     chatId = chatId,
     video = video,
     text = text,
     parseMode = parseMode,
+    supportsStreaming = supportsStreaming,
     receiverUserId = receiverUserId,
     replyParameters = ReplyParameters.Ephemeral(ephemeralMessageId, allowSendingWithoutReply),
     replyMarkup = replyMarkup
 )
 
-/** Replies to the source message using the callback in [ephemeralMessageParameters]. */
+/**
+ * Replies to the source message using the callback in [ephemeralMessageParameters].
+ *
+ * @param supportsStreaming Set to `true` when the uploaded video is suitable for streaming.
+ */
 public suspend fun TelegramBot.replyToEphemeralWithVideo(
     ephemeralMessageParameters: EphemeralMessageParameters,
     ephemeralMessageId: EphemeralMessageId,
@@ -664,11 +675,13 @@ public suspend fun TelegramBot.replyToEphemeralWithVideo(
     text: String? = null,
     parseMode: ParseMode? = null,
     allowSendingWithoutReply: Boolean? = null,
-    replyMarkup: KeyboardMarkup? = null
+    replyMarkup: KeyboardMarkup? = null,
+    supportsStreaming: Boolean = false
 ): ChatContentMessage<VideoContent> = sendVideo(
     video = video,
     text = text,
     parseMode = parseMode,
+    supportsStreaming = supportsStreaming,
     ephemeralMessageParameters = ephemeralMessageParameters,
     replyParameters = ReplyParameters.Ephemeral(ephemeralMessageId, allowSendingWithoutReply),
     replyMarkup = replyMarkup
@@ -677,6 +690,8 @@ public suspend fun TelegramBot.replyToEphemeralWithVideo(
 /**
  * Uses the receiver and [EphemeralMessageId] carried by [chatId]. Throws
  * [IllegalArgumentException] if [chatId] does not carry an ephemeralMessageId
+ *
+ * @param supportsStreaming Set to `true` when the uploaded video is suitable for streaming.
  */
 public suspend fun TelegramBot.replyToEphemeralWithVideo(
     chatId: EphemeralChatId,
@@ -684,7 +699,8 @@ public suspend fun TelegramBot.replyToEphemeralWithVideo(
     text: String? = null,
     parseMode: ParseMode? = null,
     allowSendingWithoutReply: Boolean? = null,
-    replyMarkup: KeyboardMarkup? = null
+    replyMarkup: KeyboardMarkup? = null,
+    supportsStreaming: Boolean = false
 ): ChatContentMessage<VideoContent> = replyToEphemeralWithVideo(
     chatId = chatId,
     receiverUserId = chatId.receiverUser,
@@ -693,7 +709,8 @@ public suspend fun TelegramBot.replyToEphemeralWithVideo(
     text = text,
     parseMode = parseMode,
     allowSendingWithoutReply = allowSendingWithoutReply,
-    replyMarkup = replyMarkup
+    replyMarkup = replyMarkup,
+    supportsStreaming = supportsStreaming
 )
 
 public suspend fun TelegramBot.replyToEphemeralWithAnimation(
