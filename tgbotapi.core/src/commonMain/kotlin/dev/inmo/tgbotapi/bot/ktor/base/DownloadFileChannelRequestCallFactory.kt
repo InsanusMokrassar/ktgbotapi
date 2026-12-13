@@ -7,7 +7,7 @@ import dev.inmo.tgbotapi.utils.ByteReadChannelAllocator
 import dev.inmo.tgbotapi.utils.RiskFeature
 import dev.inmo.tgbotapi.utils.TelegramAPIUrlsKeeper
 import io.ktor.client.HttpClient
-import io.ktor.client.request.get
+import io.ktor.client.request.prepareGet
 import io.ktor.client.statement.bodyAsChannel
 import io.ktor.utils.io.*
 import kotlinx.coroutines.*
@@ -21,15 +21,17 @@ object DownloadFileChannelRequestCallFactory : KtorCallFactory {
         request: Request<T>,
         jsonFormatter: Json
     ): T? = (request as? DownloadFileStream) ?.let {
-        val bodyChannelAllocator: suspend () -> ByteReadChannel = resolveFile(it.filePath) ?.let {
-            {
-                byteReadChannel(it)
+        val copyBodyTo: suspend (ByteWriteChannel) -> Unit = resolveFile(it.filePath) ?.let { file ->
+            { outChannel ->
+                byteReadChannel(file).copyAndClose(outChannel)
             }
         } ?: let { _ ->
             val fullUrl = urlsKeeper.createFileLinkUrl(it.filePath)
-            return@let {
-                val response = client.get(fullUrl)
-                response.bodyAsChannel()
+            return@let { outChannel ->
+                // `get` would save the whole body in memory before returning it
+                client.prepareGet(fullUrl).execute { response ->
+                    response.bodyAsChannel().copyAndClose(outChannel)
+                }
             }
         }
 
@@ -39,8 +41,10 @@ object DownloadFileChannelRequestCallFactory : KtorCallFactory {
             val outChannel = ByteChannel()
             scope.launch {
                 runCatching {
-                    val channel: ByteReadChannel = bodyChannelAllocator()
-                    channel.copyAndClose(outChannel)
+                    copyBodyTo(outChannel)
+                }.onFailure { cause ->
+                    // Without this the reader waits forever if the request fails
+                    outChannel.cancel(cause)
                 }
                 scope.cancel()
             }
