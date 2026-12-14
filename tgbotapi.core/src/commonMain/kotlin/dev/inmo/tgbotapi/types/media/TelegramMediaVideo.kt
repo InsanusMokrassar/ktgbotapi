@@ -14,6 +14,7 @@ import dev.inmo.tgbotapi.types.message.toRawMessageEntities
 import dev.inmo.tgbotapi.utils.extensions.makeString
 import kotlinx.serialization.*
 
+/** Builds an [InputMediaVideo](https://core.telegram.org/bots/api#inputmediavideo) with text and an optional parse mode. */
 fun TelegramMediaVideo(
     file: InputFile,
     text: String? = null,
@@ -25,7 +26,8 @@ fun TelegramMediaVideo(
     width: Int? = null,
     height: Int? = null,
     duration: Long? = null,
-    thumb: InputFile? = null
+    thumb: InputFile? = null,
+    supportsStreaming: Boolean = false
 ) = TelegramMediaVideo(
     file = file,
     text = text,
@@ -38,9 +40,11 @@ fun TelegramMediaVideo(
     width = width,
     height = height,
     duration = duration,
-    thumb = thumb
+    thumb = thumb,
+    supportsStreaming = supportsStreaming
 )
 
+/** Builds an [InputMediaVideo](https://core.telegram.org/bots/api#inputmediavideo) with caption entities. */
 fun TelegramMediaVideo(
     file: InputFile,
     entities: TextSourcesList,
@@ -51,7 +55,8 @@ fun TelegramMediaVideo(
     width: Int? = null,
     height: Int? = null,
     duration: Long? = null,
-    thumb: InputFile? = null
+    thumb: InputFile? = null,
+    supportsStreaming: Boolean = false
 ) = TelegramMediaVideo(
     file = file,
     text = entities.makeString(),
@@ -64,7 +69,8 @@ fun TelegramMediaVideo(
     width = width,
     height = height,
     duration = duration,
-    thumb = thumb
+    thumb = thumb,
+    supportsStreaming = supportsStreaming
 )
 
 @ConsistentCopyVisibility

@@ -38,14 +38,16 @@ data class TelegramPaidMediaVideo (
     }
 }
 
-fun VideoFile.toTelegramPaidMediaVideo(): TelegramPaidMediaVideo = TelegramPaidMediaVideo(
+fun VideoFile.toTelegramPaidMediaVideo(supportsStreaming: Boolean = false): TelegramPaidMediaVideo = TelegramPaidMediaVideo(
     file = fileId,
     thumb = thumbnail ?.fileId,
     width = width,
     height = height,
     duration = duration,
+    supportsStreaming = supportsStreaming,
     cover = cover ?.fileId,
     startTimestamp = startTimestamp,
 )
 
-fun PaidMedia.Video.toTelegramPaidMediaVideo(): TelegramPaidMediaVideo = video.toTelegramPaidMediaVideo()
+fun PaidMedia.Video.toTelegramPaidMediaVideo(supportsStreaming: Boolean = false): TelegramPaidMediaVideo =
+    video.toTelegramPaidMediaVideo(supportsStreaming = supportsStreaming)

@@ -9,6 +9,7 @@ fun PaidMedia.toTelegramPaidMediaOrNull(): TelegramPaidMedia? = when (this) {
     is PaidMedia.Preview, is PaidMedia.Unknown -> null
 }
 
-fun PaidMedia.Video.toTelegramPaidMediaVideo(): TelegramPaidMediaVideo = this.video.toTelegramPaidMediaVideo()
+fun PaidMedia.Video.toTelegramPaidMediaVideo(supportsStreaming: Boolean = false): TelegramPaidMediaVideo =
+    video.toTelegramPaidMediaVideo(supportsStreaming = supportsStreaming)
 
 fun PaidMedia.Photo.toTelegramMediaPhoto(): TelegramPaidMediaPhoto = this.photo.biggest.toTelegramPaidMediaPhoto()
