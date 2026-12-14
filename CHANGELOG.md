@@ -34,7 +34,9 @@ Give affected Kotlin callable references an expected function type or wrap the c
     * (`Gifts`) Added `GetUniqueGift` to retrieve a `Gift.Unique` by `UniqueGiftName` and `DeleteBusinessAccountGift` to delete a regular business gift without converting the gift to Stars
     * (`General`) Added `RichTextTonAddress` and the `TonAddressTextSource`/`BankCardNumberTextSource` message entities with formatting builders
     * (`General`) Fixed venue messages being decoded as plain locations when Telegram returns both `venue` and `location`
-    * (`Video`) Use `supports_streaming` in `SendVideo` and expose `supportsStreaming` in `TelegramMediaVideo` factories and video-to-media converters
+    * (`Video`) Fixed `SendVideo` to serialize the streaming flag as `supports_streaming` and deprecated `supportStreamingField` ([PR #1071](https://github.com/InsanusMokrassar/ktgbotapi/pull/1071))
+    * (`Video`) Exposed `supportsStreaming` in `TelegramMediaVideo` factories and video-to-media converters
+    * (`File downloads`) Fixed `DownloadFileStream` to stream HTTP response bodies incrementally, propagate download failures to readers and close the response on channel cancellation ([PR #1075](https://github.com/InsanusMokrassar/ktgbotapi/pull/1075))
     * (`General`) Added plain-text, parse-mode and explicit-entity forms to `VerifyUser` and `VerifyChat` for verification descriptions with text links. The plain-text forms retain the previous constructor signatures
     * (`General`) Added the `PaidMessagesWaived` service message
     * (`General`) Documented the `agent`, `ai`, `app`, `game` and `gay` secondary username suffixes available to Premium bot owners in `KeyboardButtonRequestManagedBot.suggestedUsername`
