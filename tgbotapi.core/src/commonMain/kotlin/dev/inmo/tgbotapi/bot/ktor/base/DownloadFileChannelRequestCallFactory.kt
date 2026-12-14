@@ -48,7 +48,20 @@ object DownloadFileChannelRequestCallFactory : KtorCallFactory {
                 }
                 scope.cancel()
             }
-            outChannel
+            // The copying may be waiting for the server, so it will not notice the cancellation by itself
+            CancellationAwareByteReadChannel(outChannel) { scope.cancel() }
         } as T
+    }
+
+    @OptIn(InternalAPI::class)
+    private class CancellationAwareByteReadChannel(
+        private val origin: ByteReadChannel,
+        private val onCancel: () -> Unit
+    ) : ByteReadChannel by origin {
+        override fun cancel(cause: Throwable?) {
+            // The channel goes first to keep the cause passed by the reader
+            origin.cancel(cause)
+            onCancel()
+        }
     }
 }
