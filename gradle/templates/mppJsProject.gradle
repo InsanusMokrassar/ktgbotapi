@@ -4,6 +4,7 @@ project.group = "$group"
 apply from: "$mpp_publish"
 
 kotlin {
+    jvmToolchain(17)
     compilerOptions {
         freeCompilerArgs.add("-Xcontext-parameters")
     }

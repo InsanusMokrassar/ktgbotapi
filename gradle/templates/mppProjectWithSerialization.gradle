@@ -2,9 +2,7 @@ project.version = "$library_version"
 project.group = "$library_group"
 
 kotlin {
-    compilerOptions {
-        freeCompilerArgs.add("-Xcontext-parameters")
-    }
+    jvmToolchain(17)
     jvm {
         compilations.main {
             kotlinOptions {
