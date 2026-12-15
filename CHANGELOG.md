@@ -2,6 +2,18 @@
 
 ## 38.1.0
 
+* `Dependencies`:
+    * `Ktor`: `3.6.0` -> `3.6.2`
+    * `KSP`: `2.3.11` -> `2.3.15`
+    * `Kotlin`: `2.4.21` -> `2.5.0`
+    * `Serialization`: `1.11.0` -> `1.13.0`
+    * `KSLog`: `2.1.0` -> `3.0.0`
+    * `MicroUtils`: `0.32.0` -> `0.33.2`
+    * `Versions`: `0.65.0` -> `0.67.0`
+    * `Dokka`: `2.2.0` -> `2.3.1`
+
+**Kotlin/JS migration** Remove the `dev.inmo.kslog.common.debug` import from code that used the KSLog `Console.debug` extension. Kotlin `2.5.0` provides `Console.debug` as a member.
+
 ## 38.0.0
 
 **THIS UPDATE CONTAINS SUPPORT OF [TELEGRAM BOTS API 10.4](https://core.telegram.org/bots/api-changelog#november-9-2026) AND [TELEGRAM BOTS API 10.5](https://core.telegram.org/bots/api-changelog#november-22-2026)**
