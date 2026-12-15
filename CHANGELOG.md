@@ -1,5 +1,7 @@
 # TelegramBotAPI changelog
 
+## 38.1.0
+
 ## 38.0.0
 
 **THIS UPDATE CONTAINS SUPPORT OF [TELEGRAM BOTS API 10.4](https://core.telegram.org/bots/api-changelog#november-9-2026) AND [TELEGRAM BOTS API 10.5](https://core.telegram.org/bots/api-changelog#november-22-2026)**
