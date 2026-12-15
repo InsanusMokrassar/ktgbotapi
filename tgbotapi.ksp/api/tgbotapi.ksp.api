@@ -7,6 +7,7 @@ public final class dev/inmo/tgbotapi/ksp/processor/TelegramBotAPISymbolProcessor
 	public fun <init> (Lcom/google/devtools/ksp/processing/CodeGenerator;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public synthetic fun <init> (Lcom/google/devtools/ksp/processing/CodeGenerator;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun finish ()V
+	public fun getApiFeatures ()Lcom/google/devtools/ksp/ApiFeatures;
 	public fun onError ()V
 	public fun process (Lcom/google/devtools/ksp/processing/Resolver;)Ljava/util/List;
 }
