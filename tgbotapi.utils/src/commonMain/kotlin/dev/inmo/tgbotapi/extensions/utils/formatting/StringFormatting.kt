@@ -120,7 +120,14 @@ fun String.mentionHTML(): String = mention(String::toHtml)
 
 
 fun String.hashTagMarkdown(): String = hashTag(String::toMarkdown)
-fun String.hashTagMarkdownV2(): String = hashTag(String::escapeMarkdownV2Common).escapeMarkdownV2Common()
+fun String.hashTagMarkdownV2(): String {
+    val escaped = replace("\\", "\\\\").escapeMarkdownV2Common()
+    return if (startsWith("#")) {
+        escaped
+    } else {
+        "\\#$escaped"
+    }
+}
 fun String.hashTagHTML(): String = hashTag(String::toHtml)
 
 
