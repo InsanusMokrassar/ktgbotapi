@@ -10,5 +10,7 @@ class StringFormattingTest {
         assertEquals("\\#tag", "#tag".hashTagMarkdownV2())
         assertEquals("\\#a\\_b", "a_b".hashTagMarkdownV2())
         assertEquals("\\#a\\_b", "#a_b".hashTagMarkdownV2())
+        assertEquals("\\#a\\\\\\.b", "a\\.b".hashTagMarkdownV2())
+        assertEquals("\\#a\\\\\\.b", "#a\\.b".hashTagMarkdownV2())
     }
 }
