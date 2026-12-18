@@ -101,7 +101,9 @@ internal fun String.preHTML(language: String? = null): String = htmlDefault(
     } ?: htmlPreControl
 )
 
-internal fun String.emailMarkdown(): String = linkMarkdown("mailto://${toMarkdown()}")
+internal fun String.emailMarkdown(): String = replace("*", "\\*")
+    .replace("`", "\\`")
+    .replace("[", "\\[")
 
 private inline fun String.mention(adapt: String.() -> String): String = if (startsWith("@")) {
     adapt()

@@ -7,13 +7,13 @@ import kotlin.test.assertEquals
 class EmailFormattingTest {
 
     @Test
-    fun emailLinksContainTheAddressOnly() {
-        val email = "user@example.com"
-        assertEquals("[user@example.com](mailto://user@example.com)", email.emailMarkdown())
-        assertEquals("[user@example\\.com](mailto://user@example.com)", email.emailMarkdownV2())
-        assertEquals(
-            "<a href=\"mailto://user@example.com\">user@example.com</a>",
-            email.emailHTML()
-        )
+    fun emailAddressIsRenderedAsText() {
+        assertEquals("user@example.com", "user@example.com".emailMarkdown())
+        assertEquals("user@example\\.com", "user@example.com".emailMarkdownV2())
+        assertEquals("user@example.com", "user@example.com".emailHTML())
+
+        assertEquals("first_last@example.com", "first_last@example.com".emailMarkdown())
+        assertEquals("first\\_last@example\\.com", "first_last@example.com".emailMarkdownV2())
+        assertEquals("first_last@example.com", "first_last@example.com".emailHTML())
     }
 }
