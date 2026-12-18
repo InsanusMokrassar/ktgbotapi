@@ -33,8 +33,8 @@ internal fun MultilevelTextSource.optionalPrefix(
 }
 
 
-internal fun MultilevelTextSource.emailMarkdownV2(address: String): String = linkMarkdownV2("mailto://$address")
-internal fun MultilevelTextSource.emailHTML(address: String): String = linkHTML("mailto://$address}")
+internal fun MultilevelTextSource.emailMarkdownV2(): String = subsources.makeMarkdownV2String()
+internal fun MultilevelTextSource.emailHTML(): String = subsources.makeHtmlString()
 
 
 internal fun MultilevelTextSource.boldMarkdownV2(): String = markdownV2Default(markdownBoldControl)

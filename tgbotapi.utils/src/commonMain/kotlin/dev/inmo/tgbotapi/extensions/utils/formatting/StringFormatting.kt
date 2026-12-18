@@ -90,9 +90,11 @@ fun String.preHTML(language: String? = null): String = htmlDefault(
 )
 
 
-fun String.emailMarkdown(): String = linkMarkdown("mailto://$${toMarkdown()}")
-fun String.emailMarkdownV2(): String = linkMarkdownV2("mailto://$${toMarkdown()}")
-fun String.emailHTML(): String = linkHTML("mailto://$${toHtml()}")
+fun String.emailMarkdown(): String = replace("*", "\\*")
+    .replace("`", "\\`")
+    .replace("[", "\\[")
+fun String.emailMarkdownV2(): String = escapeMarkdownV2Common()
+fun String.emailHTML(): String = toHtml()
 
 
 private inline fun String.mention(adapt: String.() -> String): String = if (startsWith("@")) {

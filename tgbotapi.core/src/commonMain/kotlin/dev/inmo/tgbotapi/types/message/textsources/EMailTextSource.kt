@@ -14,8 +14,8 @@ data class EMailTextSource @RiskFeature(DirectInvocationOfTextSourceConstructor)
     override val subsources: TextSourcesList
 ) : MultilevelTextSource {
     override val markdown: String by lazy { source.emailMarkdown() }
-    override val markdownV2: String by lazy { emailMarkdownV2(source) }
-    override val html: String by lazy { emailHTML(source) }
+    override val markdownV2: String by lazy { emailMarkdownV2() }
+    override val html: String by lazy { emailHTML() }
 }
 
 fun emailTextSource(parts: TextSourcesList) = EMailTextSource(parts.makeString(), parts)
